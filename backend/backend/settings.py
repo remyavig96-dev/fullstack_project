@@ -118,7 +118,8 @@ WSGI_APPLICATION = "backend.wsgi.application"
 # }
 DATABASE_URL = os.getenv("DATABASE_URL")
 
-if DATABASE_URL:
+
+if DATABASE_URL and not DEBUG:
     DATABASES = {
         "default": dj_database_url.config(
             default=DATABASE_URL,
@@ -133,6 +134,7 @@ else:
             "NAME": BASE_DIR / "db.sqlite3",
         }
     }
+
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
